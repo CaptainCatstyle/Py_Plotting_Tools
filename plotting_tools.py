@@ -55,11 +55,11 @@ def read_csv_file(FilePath):
     :author: Baran Duendar
     """
 
-    if '\\' not in FilePath:
+    if "\\" not in FilePath:
         FilePath = next((Path.home() / "Desktop").rglob(FilePath), None)
 
     try:
-        df = pd.read_csv(FilePath, sep=r'\s+')
+        df = pd.read_csv(FilePath, sep=r"\s+")
         if len(df.columns) == 4:
             x = np.array(df.iloc[:, 0])
             xError = np.array(df.iloc[:, 1])
@@ -96,10 +96,10 @@ def linear_regression(x, y, x_range=[]):
         x_fit = np.linspace(x_range[0], x_range[1], 100)
     y_fit = res.slope * x_fit + res.intercept
 
-    print('Slope:', res.slope)
-    print('Delta Slope:', res.stderr)
-    print('Intercept:', res.intercept)
-    print('Delta Intercept:', res.intercept_stderr)
+    print("Slope:", res.slope)
+    print("Delta Slope:", res.stderr)
+    print("Intercept:", res.intercept)
+    print("Delta Intercept:", res.intercept_stderr)
 
     return x_fit, y_fit, res.slope, res.stderr, res.intercept, res.intercept_stderr
 
@@ -155,7 +155,7 @@ def parabolic_fit(x, y):
     """
 
     def parabolic_model(x, a, b, c):
-        return a * x ** 2 + b * x + c
+        return a * x**2 + b * x + c
 
     initial_guess = [x[0], y[0], 0.0]
     popt, pcov = curve_fit(parabolic_model, x, y, p0=initial_guess)
@@ -177,6 +177,7 @@ def parabolic_fit(x, y):
 
 def strip_leading_zeros(num):
     import re
+
     """
     :brief: Removes leading zeros of a given number
 
@@ -189,16 +190,16 @@ def strip_leading_zeros(num):
 
     if float(num):
         if type(num) == int or type(num) == float:
-            num_str = format(Decimal(str(num)), 'f')
+            num_str = format(Decimal(str(num)), "f")
 
         if num < 1:
-            return int(re.sub(r'^0*\.0*', '', num_str))
+            return int(re.sub(r"^0*\.0*", "", num_str))
         elif num.is_integer():
             return int(num)
         else:
             return num
     else:
-        return 'ND'
+        return "ND"
 
 
 def check_for_positive_intercept(intercept):
@@ -212,10 +213,10 @@ def check_for_positive_intercept(intercept):
     :author: Baran Duendar
     """
 
-    if float(intercept)>=0:
-        return '+'
+    if float(intercept) >= 0:
+        return "+"
     else:
-        return '-'
+        return "-"
 
 
 def smooth_connect(x, y, kind):
@@ -260,7 +261,7 @@ def round_uncertainty(uncertainty):
         rounded = np.ceil(lead) * (10 ** (exp10 - 1))
     else:
         sigs = 1
-        rounded = np.ceil(lead / 10) * (10 ** exp10)
+        rounded = np.ceil(lead / 10) * (10**exp10)
 
     decimals = int(max(0, -(exp10 - (sigs - 1))))
     rounded = float(f"{rounded:.{decimals}f}")
@@ -284,7 +285,7 @@ def round_to_digit(value, digit, output_str=False):
     :author: Baran Duendar
     """
 
-    factor = 10 ** digit
+    factor = 10**digit
     y = value * factor
 
     # arithmetic rounding: half away from zero
@@ -318,13 +319,13 @@ def round_din1333(value, uncertainty):
     :author: Baran Duendar
     """
 
-    uncertainty = round_uncertainty(uncertainty) # round uncertainty
+    uncertainty = round_uncertainty(uncertainty)  # round uncertainty
     if uncertainty == 0:
         return float(value), 0.0
 
-    exp10 = int(np.floor(np.log10(uncertainty))) # calculate digit to round to
+    exp10 = int(np.floor(np.log10(uncertainty)))  # calculate digit to round to
 
-    uncertainty_digits = uncertainty / (10 ** exp10)
+    uncertainty_digits = uncertainty / (10**exp10)
     tol = 1e-9
     has_one_sig_digit = abs(uncertainty_digits - round(uncertainty_digits)) < tol
     if uncertainty < 10 and not has_one_sig_digit:
@@ -332,6 +333,6 @@ def round_din1333(value, uncertainty):
     else:
         digit = -exp10
 
-    value = round_to_digit(value, digit, True) # round value
+    value = round_to_digit(value, digit, True)  # round value
 
     return value, uncertainty
